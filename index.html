@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyzon Heaven | Artificial & Fashion Jewellery Pakistan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Cute Custom Cursor -->
+  <div class="cursor-dot" id="cursor-dot">✦</div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    Anti-Tarnish Artificial Jewellery • Cash on Delivery Across Pakistan • Delivery in 2–3 Working Days
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open Categories">
+        <i class="fa-solid fa-bars"></i> <span>SHOP</span>
+      </button>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Search products..." />
+      </div>
+    </div>
+
+    <div class="nav-center">
+      <a href="index.html" class="brand-logo">
+        <img src="images/logo.png" alt="Hyzon Heaven Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="brand-text-fallback">HYZON HEAVEN</span>
+      </a>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" id="wishlist-btn" title="Wishlist">
+        <i class="fa-regular fa-heart"></i>
+        <span class="badge" id="wishlist-count">0</span>
+      </button>
+      <button class="icon-btn" id="cart-btn" title="Shopping Bag">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide-out Left Category Sidebar -->
+  <aside class="category-drawer" id="category-drawer">
+    <div class="drawer-header">
+      <span>CATEGORIES</span>
+      <button id="close-menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="category-list" id="sidebar-categories">
+      <li data-category="all" class="active">ALL JEWELLERY</li>
+      <li data-category="earrings">EARRINGS</li>
+      <li data-category="necklace">NECKLACE</li>
+      <li data-category="bracelets">BRACELETS</li>
+      <li data-category="rings">RINGS</li>
+      <li data-category="anklets">ANKLETS</li>
+      <li data-category="jewellery-case">JEWELLERY CASE</li>
+    </ul>
+    <div class="drawer-header" style="margin-top:30px;">
+      <span>PAGES</span>
+    </div>
+    <ul class="category-list">
+      <li><a href="index.html" style="text-decoration:none; color:inherit;">HOME</a></li>
+      <li><a href="about.html" style="text-decoration:none; color:inherit;">ABOUT US</a></li>
+      <li><a href="services.html" style="text-decoration:none; color:inherit;">SERVICES & POLICIES</a></li>
+      <li><a href="faq.html" style="text-decoration:none; color:inherit;">FAQ & CONTACT</a></li>
+    </ul>
+  </aside>
+
+  <!-- Hero Section with 7-Second Auto-Rotating & Clickable Text -->
+  <section class="hero reveal">
+    <div class="hero-content">
+      <div class="hero-rotator" id="hero-rotator" title="Click or tap for next quote">
+        <span class="hero-tag" id="hero-tag">EVERYDAY LUXURY • ARTIFICIAL & ANTI-TARNISH</span>
+        <h1 id="hero-title">Shine Without Limits at Hyzon Heaven</h1>
+        <p id="hero-desc">Handpicked 18k gold-plated & rhodium-finish artificial jewellery crafted to give you timeless sparkle every single day.</p>
+        <div class="hero-dots" id="hero-dots"></div>
+      </div>
+      <a href="#collection" class="btn-primary">Explore Collection</a>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="images/hero-banner.jpg" alt="Hyzon Heaven Artificial Jewellery">
+    </div>
+  </section>
+
+  <!-- Quick Category Filter Pills -->
+  <section class="filter-bar reveal" id="collection">
+    <div class="filter-pills" id="filter-pills">
+      <button class="pill active" data-category="all">All</button>
+      <button class="pill" data-category="earrings">Earrings</button>
+      <button class="pill" data-category="necklace">Necklace</button>
+      <button class="pill" data-category="bracelets">Bracelets</button>
+      <button class="pill" data-category="rings">Rings</button>
+      <button class="pill" data-category="anklets">Anklets</button>
+      <button class="pill" data-category="jewellery-case">Jewellery Case</button>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="products-section">
+    <div class="section-header reveal">
+      <h2 id="collection-title">All Artificial Jewellery</h2>
+      <p id="product-counter">Showing 12 pieces</p>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Cart Slide-Out Drawer -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <span>YOUR SHOPPING BAG</span>
+      <button id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-msg">Your bag is currently empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">Rs. 0</span>
+      </div>
+      <button class="btn-primary full-width" id="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeDrawers()"><i class="fa-solid fa-xmark"></i></button>
+      <h3>Complete Your Order</h3>
+      <p class="modal-sub">Nationwide delivery across Pakistan in 2–3 working days.</p>
+      <form id="checkout-form">
+        <input type="text" placeholder="Full Name" required />
+        <input type="tel" placeholder="Phone Number (03XX-XXXXXXX)" required />
+        <input type="text" placeholder="Complete Delivery Address & City (Pakistan)" required />
+        <button type="submit" class="btn-primary full-width">Place Order (Cash on Delivery)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Universal Info Modal -->
+  <div class="modal" id="info-modal">
+    <div class="modal-box info-modal-box">
+      <button class="close-modal" onclick="closeDrawers()"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="info-modal-title">Title</h3>
+      <div class="info-modal-body" id="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 4-Column Black Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>HYZON HEAVEN</h4>
+        <p>PAKISTAN</p>
+        <p>03115829177</p>
+        <p>hyzonheaven@gmail.com</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="about.html">About Hyzon Heaven</a></li>
+          <li><a href="index.html#collection">Shop Artificial Jewellery</a></li>
+          <li><a href="services.html#care">Anti-Tarnish Care Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>CUSTOMERS</h4>
+        <ul>
+          <li><a href="#" onclick="openInfoModal('wishlist'); return false;">Wishlist</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+          <li><a href="services.html#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>HELP</h4>
+        <ul>
+          <li><a href="faq.html#track">Track Your Order</a></li>
+          <li><a href="services.html#return">Exchange & Return Policy</a></li>
+          <li><a href="services.html#privacy">Privacy Policy</a></li>
+          <li><a href="faq.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Hyzon Heaven Pakistan. All Rights Reserved. Fashion & Artificial Jewellery.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
